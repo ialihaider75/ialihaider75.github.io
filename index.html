@@ -6,13 +6,20 @@
 <title>Ali Haider · Backend Engineer</title>
 <meta name="description" content="Ali Haider, Backend Engineer in Lahore with 7+ years building scalable, event-driven fintech systems in Java and Spring Boot. Open to remote or relocation roles.">
 <meta name="author" content="Ali Haider">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#03050C">
 <link rel="canonical" href="https://ialihaider75.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ali Haider · Backend Engineer">
 <meta property="og:description" content="Ali Haider, Backend Engineer in Lahore with 7+ years building scalable, event-driven fintech systems in Java and Spring Boot. Open to remote or relocation roles.">
 <meta property="og:url" content="https://ialihaider75.github.io/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ialihaider75.github.io/assets/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ali Haider, Backend Engineer: I build the services that stay up at 3 a.m. Open to work, remote or relocation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ialihaider75.github.io/assets/og-card.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1621'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' fill='%23EDF0F4'%3Eah%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -52,32 +59,27 @@ html, body { margin: 0; }
 img { max-width: 100%; }
 /* Layout: a single column read like a system diagram: hero + system walkthroughs, a trace waterfall of skills, then a deploy log of experience. */
 :root {
-  --bg: #EDF0F4;
-  --surface: #FFFFFF;
-  --surface-2: #F5F7FA;
-  --ink: #0E1621;
-  --muted: #5A6677;
-  --line: #D3DAE3;
-  --accent: #1F55E0;
-  --accent-soft: rgba(31, 85, 224, .12);
-  --ok: #1A8656;
-  --warn: #A76A12;
-  --err: #CC3E34;
+  /* space theme: a single dark look; glass panels float over full-screen space scenes */
+  --bg: #03050C;
+  --surface: #0C1222;              /* solid: canvas nodes, inner controls */
+  --surface-2: rgba(255, 255, 255, .04);
+  --ink: #EAF0FF;
+  --muted: #A6B1CE;
+  --line: rgba(170, 190, 255, .16);
+  --accent: #82A8FF;
+  --accent-soft: rgba(130, 168, 255, .16);
+  --ok: #52D394;
+  --warn: #F0B45A;
+  --err: #FF7B70;
+  --glass: rgba(10, 15, 32, .66);
+  --glass-strong: rgba(9, 13, 28, .8);
+  --glass-line: rgba(185, 205, 255, .16);
+  --glass-hi: rgba(255, 255, 255, .09);
+  --hdr: calc(58px + env(safe-area-inset-top, 0px));
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0A0F16; --surface: #111924; --surface-2: #0D141D; --ink: #E3E9F1; --muted: #8C99AB;
-    --line: #213042; --accent: #6A95FF; --accent-soft: rgba(106, 149, 255, .14);
-    --ok: #46C486; --warn: #E0A84A; --err: #FF6E62; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0A0F16; --surface: #111924; --surface-2: #0D141D; --ink: #E3E9F1; --muted: #8C99AB;
-  --line: #213042; --accent: #6A95FF; --accent-soft: rgba(106, 149, 255, .14);
-  --ok: #46C486; --warn: #E0A84A; --err: #FF6E62; color-scheme: dark;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -363,6 +365,125 @@ h2 { font: 700 clamp(28px, 3.6vw, 42px)/1.05 var(--display); letter-spacing: -.0
 @media (max-width: 720px) { .contact { grid-template-columns: 1fr; } }
 footer { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font: 400 12px/1.4 var(--mono); }
 
+
+/* ======================= space theme ======================= */
+html { background: var(--bg); }   /* no scroll snapping: it trapped wheel scrolling at section starts */
+.wrap { position: relative; z-index: 1; }
+
+/* the cosmos: fixed full-screen scenes that crossfade as sections come into view */
+.cosmos { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg); }
+.scene-bg { position: absolute; inset: 0; background: var(--bg) center / cover no-repeat; opacity: 0; will-change: opacity; }   /* opaque base: a see-through scene would let the one below vanish with a pop */   /* opacity follows the scroll position (see the scene script) */
+.scene-bg.on { opacity: 1; }
+.scene-bg[data-bg="nebula"] { background-image: url(assets/space/hero-nebula-1920.webp); background-image: image-set(url(assets/space/hero-nebula-1920.webp) 1x, url(assets/space/hero-nebula-3840.webp) 2x); background-position: 68% center; }
+.scene-bg.ready[data-bg="stars"] { background-image: url(assets/space/milky-way-1920.webp); background-image: image-set(url(assets/space/milky-way-1920.webp) 1x, url(assets/space/milky-way-3840.webp) 2x); background-position: 40% center; }
+@media (min-width: 821px) { .scene-bg.ready[data-bg="stars"] { filter: brightness(1.35) saturate(1.15); } }   /* desktop: let the band glow in the margins around the panel */
+.scene-bg.ready[data-bg="planet"] { background-image: url(assets/space/ringed-planet-1920.webp); background-image: image-set(url(assets/space/ringed-planet-1920.webp) 1x, url(assets/space/ringed-planet-3840.webp) 2x); background-size: 150%; background-position: 100% 0%; }   /* planet sits behind the skills panel, below the intro text */
+.scene-bg.ready[data-bg="moon"] { background-image: url(assets/space/lunar-earthrise-1920.webp); background-image: image-set(url(assets/space/lunar-earthrise-1920.webp) 1x, url(assets/space/lunar-earthrise-3840.webp) 2x); background-position: 62% bottom; }
+.scene-bg.ready[data-bg="deep"] { background-image: url(assets/space/deep-field-1920.webp); background-image: image-set(url(assets/space/deep-field-1920.webp) 1x, url(assets/space/deep-field-3840.webp) 2x); }
+.scene-bg.ready[data-bg="galaxy"] { background-image: url(assets/space/galaxy-1400.webp), url(assets/space/stars-far.webp); background-size: min(1100px, 95vmin), 1024px; background-position: 96% 8%, 0 0; background-repeat: no-repeat, repeat; }   /* the galaxy image is transparent, so it gets its own starfield */
+.scene-bg.ready[data-bg="sunrise"] { background-image: url(assets/space/orbital-sunrise-1920.webp); background-image: image-set(url(assets/space/orbital-sunrise-1920.webp) 1x, url(assets/space/orbital-sunrise-3840.webp) 2x); background-position: 58% bottom; }
+@media (orientation: portrait) and (max-width: 900px) {
+  .scene-bg[data-bg="nebula"] { background-image: url(assets/space/hero-nebula-portrait-828.webp); background-image: image-set(url(assets/space/hero-nebula-portrait-828.webp) 1x, url(assets/space/hero-nebula-portrait-1440.webp) 2x); background-position: center top; }
+  .scene-bg.ready[data-bg="planet"] { background-size: cover; background-position: 80% 75%; }
+  .scene-bg.ready[data-bg="galaxy"] { background-position: 70% 6%, 0 0; }
+}
+@media (max-width: 1100px) {   /* phones and tablets never need the 4K files */
+  .scene-bg.ready[data-bg="stars"] { background-image: url(assets/space/milky-way-1920.webp); }
+  .scene-bg.ready[data-bg="planet"] { background-image: url(assets/space/ringed-planet-1920.webp); }
+  .scene-bg.ready[data-bg="moon"] { background-image: url(assets/space/lunar-earthrise-1920.webp); }
+  .scene-bg.ready[data-bg="deep"] { background-image: url(assets/space/deep-field-1920.webp); }
+  .scene-bg.ready[data-bg="sunrise"] { background-image: url(assets/space/orbital-sunrise-1920.webp); }
+}
+@media (min-width: 1101px) and (orientation: landscape) { .scene-bg[data-bg="nebula"] { background-position: 68% center; } }
+@media (min-width: 2000px) {   /* very wide monitors: the 1920 files would be stretched soft */
+  .scene-bg[data-bg="nebula"] { background-image: url(assets/space/hero-nebula-3840.webp); }
+  .scene-bg.ready[data-bg="stars"] { background-image: url(assets/space/milky-way-3840.webp); }
+  .scene-bg.ready[data-bg="planet"] { background-image: url(assets/space/ringed-planet-3840.webp); }
+  .scene-bg.ready[data-bg="moon"] { background-image: url(assets/space/lunar-earthrise-3840.webp); }
+  .scene-bg.ready[data-bg="deep"] { background-image: url(assets/space/deep-field-3840.webp); }
+  .scene-bg.ready[data-bg="sunrise"] { background-image: url(assets/space/orbital-sunrise-3840.webp); }
+}
+.stars { position: absolute; inset: 0; background-repeat: repeat; background-size: 1024px; }   /* still: drifting them repainted the whole screen every scroll frame */
+.stars.far { background-image: url(assets/space/stars-far.webp); opacity: .5; }
+.stars.near { background-image: url(assets/space/stars-near.webp); opacity: .85; }
+/* the veil keeps text readable: darker on the left, where headings and the intro sit */
+.veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3, 5, 12, .56) 0%, rgba(3, 5, 12, .26) 48%, rgba(3, 5, 12, .06) 100%), radial-gradient(ellipse 120% 90% at 50% 50%, transparent 60%, rgba(3, 5, 12, .45) 100%); }   /* lighter now that headings carry their own scrim */
+@media (max-width: 820px) { .veil { background: rgba(3, 5, 12, .56); } }   /* phones: text spans the full width, so keep the stronger veil */
+
+/* glass: every card and panel. Tinted, not blurred: a live blur over the moving scenery made scrolling stutter */
+.term, .topo, .trace, .proj, .oss-inner, .agent-card, .contact, .entry, .creds {
+  background: linear-gradient(180deg, var(--glass-hi), transparent 42%), var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 30px 60px -34px rgba(0, 0, 0, .85);
+}
+.oss-inner { background: linear-gradient(180deg, var(--glass-hi), transparent 42%), var(--glass-strong); border: 0; }
+.topo { background: linear-gradient(180deg, var(--glass-hi), transparent 42%), var(--glass-strong); }   /* the walkthrough panel sits on the bright Milky Way */
+.agent-card { border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent); }
+.topo-head, .term-top { background: rgba(255, 255, 255, .03); }
+.tabs button[aria-selected="true"], .tt-tabs button[aria-selected="true"] { background: rgba(130, 168, 255, .1); }
+.btn { background: rgba(255, 255, 255, .06); border-color: var(--glass-line); }
+.btn:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.btn.primary { background: var(--ink); color: #050814; border-color: var(--ink); box-shadow: 0 8px 30px -10px rgba(130, 168, 255, .6); }
+.chip, .runs button, .verb { background: rgba(255, 255, 255, .04); }
+.brand-mark { box-shadow: 0 0 18px -4px rgba(130, 168, 255, .7); }
+.proj:hover { border-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+
+/* header: fixed glass bar over every scene */
+header { position: fixed; top: 0; left: 0; right: 0; margin-inline: 0; padding-top: env(safe-area-inset-top, 0px); padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); background: rgba(5, 8, 20, .86); backdrop-filter: none; border-bottom: 1px solid var(--glass-line); }
+.bar { max-width: 1120px; margin: 0 auto; }
+body::before { background: transparent; }
+
+/* one full screen per section; tall sections keep growing and scroll naturally */
+.hero, .scene-wrap, main > section {
+  min-height: 100vh; min-height: 100svh;
+  padding-block: calc(var(--hdr) + clamp(24px, 6vh, 64px)) clamp(32px, 7vh, 80px);
+  scroll-margin-top: 0;
+}
+.hero { align-content: center; align-items: center; }
+.scene-wrap, main > section { display: flex; flex-direction: column; justify-content: center; }
+.topo { margin-bottom: 0; }
+h1, .lede, .sec-head, .hero .label { text-shadow: 0 2px 18px rgba(3, 5, 12, .65); }
+/* a soft scrim behind section headings keeps them readable over any scene */
+.sec-head { position: relative; isolation: isolate; }
+.sec-head::before { content: ""; position: absolute; inset: -20px -12px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(3, 5, 12, .78), rgba(3, 5, 12, .5) 60%, transparent); }
+@media (min-width: 1200px) { .sec-head::before { inset: -28px -40px; } }   /* wide overhang only where it cannot reach the screen edge */
+@media (max-width: 820px) { .sec-head::before { background: radial-gradient(closest-side, rgba(3, 5, 12, .85), rgba(3, 5, 12, .6) 65%, transparent); } }
+h1 em { background: linear-gradient(92deg, #8FB3FF, #C9A9FF); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+
+/* experience: each deploy is a glass card hanging off the timeline */
+.log { gap: 18px; }
+.entry { margin-left: 18px; padding: 22px 24px; border-radius: 14px; }
+.entry::before { left: -25px; top: 28px; }
+.creds { padding: 24px; border-radius: 14px; margin-top: 28px; }
+.trace, .topo, .contact { border-radius: 16px; }
+.proj { border-radius: 14px; }
+
+/* open source: draw the spinning ring only in the card's 1.5px edge, so glass shows the galaxy */
+.oss-ring { background: var(--glass-line); padding: 1.5px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+
+/* contact: glass over the orbital sunrise instead of an inverted band */
+.contact { color: var(--ink); }
+.contact p { opacity: 1; color: var(--muted); }
+.copy { border-color: var(--glass-line); background: rgba(255, 255, 255, .04); }
+.copy button { border-left-color: var(--glass-line); }
+.copy button:hover { background: var(--accent-soft); }
+.links a { opacity: .9; }
+footer { position: relative; }
+
+/* print and "Save as PDF": browsers drop dark backgrounds, so print dark text on white without the scenes */
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #f4f6fa; --ink: #0E1621; --muted: #4A5568; --line: #cfd6e0; --accent: #1F55E0; --accent-soft: rgba(31, 85, 224, .1); --ok: #1A7F4E; --err: #C0392B; --glass: #fff; --glass-strong: #fff; --glass-line: #cfd6e0; --glass-hi: transparent; color-scheme: light; }
+  html, body { background: #fff !important; }
+  .cosmos, .sec-head::before, .oss::before, .oss-ring, .cursor { display: none !important; }
+  * { text-shadow: none !important; box-shadow: none !important; }
+  h1 em { background: none !important; color: var(--accent) !important; -webkit-text-fill-color: currentColor; }
+  header { position: static; background: #fff; border-bottom: 1px solid var(--line); }
+  .hero, .scene-wrap, main > section { min-height: 0; padding-block: 24px; break-inside: auto; }
+  .term, .topo, .trace, .proj, .oss-inner, .agent-card, .contact, .entry, .creds { background: #fff !important; border: 1px solid var(--line) !important; break-inside: avoid; }
+  .btn.primary { background: #fff; color: var(--ink); border-color: var(--ink); }
+  .contact { color: var(--ink); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
@@ -370,6 +491,18 @@ footer { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-conte
 </style>
 </head>
 <body>
+<div class="cosmos" aria-hidden="true">
+  <div class="scene-bg on" data-bg="nebula"></div>
+  <div class="scene-bg" data-bg="stars"></div>
+  <div class="scene-bg" data-bg="planet"></div>
+  <div class="scene-bg" data-bg="moon"></div>
+  <div class="scene-bg" data-bg="deep"></div>
+  <div class="scene-bg" data-bg="galaxy"></div>
+  <div class="scene-bg" data-bg="sunrise"></div>
+  <div class="stars far"></div>
+  <div class="stars near"></div>
+  <div class="veil"></div>
+</div>
 <div class="wrap">
   <header>
     <div class="bar">
@@ -385,7 +518,7 @@ footer { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-conte
   </header>
 
   <main id="top">
-    <div class="hero">
+    <div class="hero" data-backdrop="nebula">
       <div>
         <div class="label">Backend Engineer · Java &amp; Spring Boot · Event-driven · Fintech</div>
         <h1>I build the services that <em>stay up</em> at 3&nbsp;a.m.</h1>
@@ -414,6 +547,7 @@ footer { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-conte
       </div>
     </div>
 
+    <div class="scene-wrap" data-backdrop="stars">
     <div class="topo" id="flow">
       <h2 class="sr-only">System walkthroughs</h2>
       <div class="topo-head">
@@ -434,8 +568,9 @@ footer { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-conte
         </div>
       </div>
     </div>
+    </div>
 
-    <section id="stack">
+    <section id="stack" data-backdrop="planet">
       <div class="sec-head">
         <div class="label">01 · Stack</div>
         <div>
@@ -464,7 +599,7 @@ footer { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-conte
       </div>
     </section>
 
-    <section id="work">
+    <section id="work" data-backdrop="moon">
       <div class="sec-head">
         <div class="label">02 · Experience</div>
         <div>
@@ -563,7 +698,7 @@ footer { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-conte
       </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" data-backdrop="deep">
       <div class="sec-head">
         <div class="label">03 · Projects</div>
         <div>
@@ -629,7 +764,7 @@ footer { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-conte
       </div>
     </section>
 
-    <section id="oss">
+    <section id="oss" data-backdrop="galaxy">
       <div class="sec-head">
         <div class="label">04 · Open source</div>
         <div>
@@ -673,7 +808,7 @@ footer { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-conte
                 <button type="button" aria-pressed="false" data-run="1">restart</button>
                 <button type="button" class="down" aria-pressed="false" data-run="2">keycloak down</button>
               </div>
-              <pre id="tt-panel" role="tabpanel" aria-labelledby="tt-0" aria-live="off"></pre>
+              <pre id="tt-panel" tabindex="0" role="tabpanel" aria-labelledby="tt-0" aria-live="off"></pre>
               <p class="run-cap" id="run-cap"></p>
             </div>
           </div>
@@ -709,7 +844,7 @@ footer { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-conte
       </article>
     </section>
 
-    <section id="contact">
+    <section id="contact" data-backdrop="sunrise">
       <div class="contact">
         <div>
           <div class="label" style="color: inherit; opacity: .6">05 · Contact</div>
@@ -1025,7 +1160,7 @@ footer { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-conte
         const [x, y] = pos('notifier');
         ctx.globalAlpha = Math.min(1, dupNote.t * 1.5); ctx.fillStyle = colors.err;
         const txt = `#${dupNote.id} already in inbox, skipped`;
-        if (narrow) { ctx.textAlign = 'left'; ctx.fillText(txt.replace(' already in inbox,', ' seen,'), x + 70, y - nH / 2 - 10); }
+        if (narrow) { const t2 = txt.replace(' already in inbox,', ' seen,'); ctx.textAlign = 'left'; ctx.fillText(t2, Math.min(x + 70, W - 8 - ctx.measureText(t2).width), y - nH / 2 - 10); }   // keep the note inside the canvas
         else ctx.fillText(txt, x, y - nH / 2 - 12);
         ctx.globalAlpha = 1;
       }
@@ -1426,6 +1561,47 @@ footer { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-conte
   if (document.fonts) document.fonts.ready.then(render);
   setScene(0);
   setRun();
+})();
+</script>
+
+<script>
+/* space scenes: as each section scrolls up into view, its backdrop blends in over the previous one,
+   in step with the scroll itself. The scene underneath stays fully visible, so the screen never dips darker. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sections = [...document.querySelectorAll('[data-backdrop]')];   // not data-scene: the walkthrough canvas already uses that
+  const byName = new Map([...document.querySelectorAll('.scene-bg')].map(l => [l.dataset.bg, l]));
+  const layers = sections.map(s => byName.get(s.dataset.backdrop));
+  const BLEND = 0.7;            // a scene blends in while its section's top travels the lower 70% of the screen
+  let tops = [], vh = innerHeight, queued = false;
+  const measure = () => { vh = innerHeight; tops = sections.map(s => s.getBoundingClientRect().top + scrollY); paint(); };
+  function paint() {
+    queued = false;
+    const y = scrollY;
+    const p = tops.map((t, i) => i === 0 ? 1 : Math.min(1, Math.max(0, (y + vh - t) / (vh * BLEND))));
+    let base = 0; p.forEach((v, i) => { if (v >= 1) base = i; });                  // topmost fully shown scene
+    const lead = p.reduce((d, v, i) => (v >= 0.5 ? i : d), 0);                      // the scene that owns the screen
+    layers.forEach((l, i) => {
+      if (y + vh * 2 > tops[i]) l.classList.add('ready');                           // load a scene a screen before it arrives
+      let o = i === base ? 1 : i === base + 1 ? p[i] : 0;
+      if (reduce) o = i === lead ? 1 : 0;                                           // reduced motion: switch, no blend
+      l.style.opacity = o;
+      l.style.visibility = o > 0 ? 'visible' : 'hidden';                            // hidden layers cost nothing to draw
+      l.classList.toggle('on', i === lead);
+    });
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
+  addEventListener('resize', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.querySelector('main'));   // sections grow when content expands
+  measure();
+  // a link straight to a section (…/#oss) jumps before the skills list and walkthrough are built and
+  // push everything down; re-align once fonts and the page have settled, unless the visitor has scrolled
+  if (location.hash.length > 1) {
+    let touched = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => { touched = true; }, { once: true, passive: true }));
+    const align = () => { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && !touched) { t.scrollIntoView({ behavior: 'instant' }); measure(); } };
+    Promise.all([document.fonts ? document.fonts.ready : null, new Promise(r => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })))]).then(() => requestAnimationFrame(align));
+  }
 })();
 </script>
 </body>
